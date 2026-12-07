@@ -28,8 +28,8 @@ jobs:
           fingerprints:
             - 26:a8:a9:e5:94:f1:79:13:88:2a:c7:74:2f:c3:06:fd
       - run: apt-get update
-      - run: apt-get install -y aptly gnupg1 gpgv1 ca-certificates git
-      - run: echo $GPG_KEY | base64 -d | gpg1 --import
+      - run: apt-get install -y aptly ca-certificates git gpg
+      - run: echo $GPG_KEY | base64 -d | gpg --import
       - attach_workspace:
           at: build
       - run: ./create-repo.sh
@@ -39,7 +39,7 @@ jobs:
       - run: git config --global user.name "CI"
       - run: git checkout gh-pages || git checkout -b gh-pages
       - run: git rm --cached -r .
-      - run: gpg1 --armor --export > gpg.key
+      - run: gpg --armor --export > gpg.key
       - run: echo pyca.deb.opencast.org > CNAME
       - run: git add opencast-pyca .circleci gpg.key CNAME
       - run: git commit -m "Create Repository"
